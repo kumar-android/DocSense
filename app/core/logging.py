@@ -1,5 +1,5 @@
 """
-Structured logging configuration for DocIntel.
+Structured logging configuration for DocSense.
 Uses Python's standard logging with JSON-style formatting.
 Secrets and system prompts are never logged.
 """

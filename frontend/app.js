@@ -1,5 +1,5 @@
 /**
- * DocIntel — Frontend Application
+ * DocSense — Frontend Application
  * Vanilla JavaScript — no framework dependencies
  */
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DocIntel RAG Evaluation Script.
+DocSense RAG Evaluation Script.
 
 Evaluates the RAG pipeline against a curated dataset of 20 questions.
 
@@ -74,7 +74,7 @@ def load_dataset() -> list[dict]:
 
 
 def query_api(base_url: str, question: str, debug: bool = False) -> dict:
-    """Send a question to the DocIntel API and return the response."""
+    """Send a question to the DocSense API and return the response."""
     payload = {"question": question, "debug": debug}
     resp = httpx.post(
         f"{base_url}/api/chat",
@@ -163,7 +163,7 @@ def print_separator(char: str = "─", width: int = 70) -> None:
 
 def evaluate(base_url: str, verbose: bool = False) -> dict[str, Any]:
     dataset = load_dataset()
-    print(f"\nDocIntel RAG Evaluation")
+    print(f"\nDocSense RAG Evaluation")
     print(f"Dataset: {len(dataset)} questions")
     print(f"Target:  {base_url}")
     print_separator()
@@ -310,11 +310,11 @@ def evaluate(base_url: str, verbose: bool = False) -> dict[str, Any]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate DocIntel RAG pipeline")
+    parser = argparse.ArgumentParser(description="Evaluate DocSense RAG pipeline")
     parser.add_argument(
         "--url",
         default="http://localhost:8000",
-        help="DocIntel API base URL",
+        help="DocSense API base URL",
     )
     parser.add_argument("--verbose", "-v", action="store_true")
     parser.add_argument("--output", help="Write results to JSON file")

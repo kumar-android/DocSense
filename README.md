@@ -1,4 +1,4 @@
-# DocIntel — Local Document Intelligence Assistant
+# DocSense — Local Document Intelligence Assistant
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green.svg)](https://fastapi.tiangolo.com/)
@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 [![Documentation](https://img.shields.io/badge/Docs-Architecture%20%26%20Design-blue.svg)](docs/ARCHITECTURE.md)
 
-**DocIntel** is a complete, production-grade, 100% locally-hosted Document Intelligence & Retrieval-Augmented Generation (RAG) system. It enables users to index documents (`PDF`, `DOCX`, `TXT`, `Markdown`), ask natural-language questions, receive grounded answers strictly backed by retrieved source passages, verify source citations with exact page numbers, summarize documents using map-reduce workflows, extract structured JSON schemas, and perform cross-document comparisons.
+**DocSense** is a complete, production-grade, 100% locally-hosted Document Intelligence & Retrieval-Augmented Generation (RAG) system. It enables users to index documents (`PDF`, `DOCX`, `TXT`, `Markdown`), ask natural-language questions, receive grounded answers strictly backed by retrieved source passages, verify source citations with exact page numbers, summarize documents using map-reduce workflows, extract structured JSON schemas, and perform cross-document comparisons.
 
 **No cloud AI APIs (OpenAI, Gemini, Anthropic) or paid subscriptions are used anywhere in the default configuration.** Everything runs locally on your developer workstation via [Ollama](https://ollama.ai/) and [ChromaDB](https://www.trychroma.com/). For detailed architectural specifications and design decisions, see [**`docs/ARCHITECTURE.md`**](docs/ARCHITECTURE.md).
 
@@ -60,7 +60,7 @@ flowchart TD
 | Layer | Component | Description |
 |---|---|---|
 | **Inference Engine** | [Ollama](https://ollama.ai/) | Local execution of open-weights LLMs and embedding models |
-| **Default LLM** | `qwen3:8b-q4_K_M` | Configurable local generation model via `.env` |
+| **Default LLM** | `qwen2.5-coder:7b` | Configurable local generation model via `.env` |
 | **Default Embedding** | `nomic-embed-text` | 768-dimensional local embedding model |
 | **Vector Store** | [ChromaDB](https://www.trychroma.com/) | Persistent on-disk vector database with cosine similarity |
 | **Backend API** | [FastAPI](https://fastapi.tiangolo.com/) + [Uvicorn](https://www.uvicorn.org/) | Asynchronous, OpenAPI-documented Python backend |
@@ -71,7 +71,7 @@ flowchart TD
 
 ---
 
-## How RAG Works in DocIntel
+## How RAG Works in DocSense
 
 1. **Chunking**: Raw text is parsed by format-specific loaders and split into chunks of ~900 characters with 150-character overlap, respecting paragraph and page boundaries.
 2. **Embeddings**: Chunks are batched and transformed into dense vector representations using a dedicated embedding model (`nomic-embed-text`).
@@ -112,8 +112,8 @@ ollama pull nomic-embed-text
 #### 1. Clone & Create Virtual Environment
 
 ```bash
-git clone https://github.com/your-username/docintel-rag-assistant.git
-cd docintel-rag-assistant
+git clone https://github.com/your-username/docsense-rag-assistant.git
+cd docsense-rag-assistant
 
 python -m venv .venv
 # On Windows:
@@ -157,7 +157,7 @@ Interactive Swagger API documentation is available at **`http://localhost:8000/d
 
 ### Option B: Run with Docker
 
-Run the DocIntel backend inside a container connected to your host Ollama:
+Run the DocSense backend inside a container connected to your host Ollama:
 
 ```bash
 # Build and run with Docker Compose
@@ -184,7 +184,7 @@ The container connects to host Ollama via `http://host.docker.internal:11434`.
 12. **Authentication Comparison**: *"How does authentication differ between Git and Docker registry access?"*
 13. **Multi-Step Workflow**: *"Explain the complete workflow to build and run a containerized application using Docker."*
 14. **Performance**: *"What makes FastAPI fast compared to traditional Python frameworks?"*
-15. **Unanswerable / "I Don't Know"**: *"What is the company's employee bonus and vacation policy?"* *(Verify that DocIntel declines to answer rather than hallucinating)*
+15. **Unanswerable / "I Don't Know"**: *"What is the company's employee bonus and vacation policy?"* *(Verify that DocSense declines to answer rather than hallucinating)*
 
 ---
 
@@ -204,7 +204,7 @@ pytest -v
 
 ### Run RAG Evaluation Benchmark
 
-DocIntel includes a quantitative 20-question evaluation dataset in `evaluation/dataset.json` covering factual questions, semantic retrieval, multi-document queries, comparisons, and unanswerable prompts:
+DocSense includes a quantitative 20-question evaluation dataset in `evaluation/dataset.json` covering factual questions, semantic retrieval, multi-document queries, comparisons, and unanswerable prompts:
 
 ```bash
 # Make sure the application is running (uvicorn app.main:app)

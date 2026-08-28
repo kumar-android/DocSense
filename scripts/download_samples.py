@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Download a curated set of sample documents for DocIntel.
+Download a curated set of sample documents for DocSense.
 
 Documents share a common technical theme (developer tooling documentation)
 so meaningful cross-document questions can be asked.
@@ -327,7 +327,7 @@ def download_file(url: str, dest: Path) -> bool:
     """Download *url* to *dest*. Returns True on success."""
     try:
         req = urllib.request.Request(
-            url, headers={"User-Agent": "DocIntel/1.0 sample-downloader"}
+            url, headers={"User-Agent": "DocSense/1.0 sample-downloader"}
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             if resp.status != 200:
@@ -376,10 +376,10 @@ def write_sources_md(downloaded: list[tuple[str, str, str]]) -> None:
 
     lines += [
         "\n## Fallback Corpus\n",
-        "If internet is unavailable, DocIntel includes a small built-in corpus:\n\n",
+        "If internet is unavailable, DocSense includes a small built-in corpus:\n\n",
     ]
     for filename, content in FALLBACK_CORPUS:
-        lines.append(f"- **{filename}**: Created for DocIntel demonstration.\n")
+        lines.append(f"- **{filename}**: Created for DocSense demonstration.\n")
 
     sources_path.write_text("".join(lines), encoding="utf-8")
     print(f"\nWrote SOURCES.md")
@@ -387,7 +387,7 @@ def write_sources_md(downloaded: list[tuple[str, str, str]]) -> None:
 
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    print(f"DocIntel — Sample Document Downloader")
+    print(f"DocSense — Sample Document Downloader")
     print(f"Output: {OUTPUT_DIR}\n")
 
     successful: list[tuple[str, str, str]] = []

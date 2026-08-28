@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     )
 
     # ── Application ──────────────────────────────────────────────────────────
-    app_name: str = Field(default="DocIntel", description="Application display name")
+    app_name: str = Field(default="DocSense", description="Application display name")
     debug_mode: bool = Field(default=False, description="Enable debug features")
     log_level: str = Field(default="INFO", description="Python logging level")
     host: str = Field(default="0.0.0.0", description="Uvicorn host")
@@ -36,7 +36,7 @@ class Settings(BaseSettings):
         description="Base URL for local Ollama instance",
     )
     llm_model: str = Field(
-        default="qwen3:8b-q4_K_M",
+        default="qwen2.5-coder:7b",
         description="Ollama model tag used for generation",
     )
     embedding_model: str = Field(
@@ -54,7 +54,7 @@ class Settings(BaseSettings):
         description="Filesystem path for ChromaDB persistence",
     )
     chroma_collection: str = Field(
-        default="docintel",
+        default="docsense",
         description="ChromaDB collection name",
     )
 

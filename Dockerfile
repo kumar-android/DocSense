@@ -1,4 +1,4 @@
-# DocIntel — Dockerfile
+# DocSense — Dockerfile
 # Python 3.12 slim base
 
 FROM python:3.12-slim

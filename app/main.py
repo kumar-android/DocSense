@@ -1,5 +1,5 @@
 """
-DocIntel — FastAPI application entry point.
+DocSense — FastAPI application entry point.
 
 Startup sequence:
 1. Configure logging
@@ -82,7 +82,7 @@ def _print_startup_summary(settings, llm_ok: bool, embed_ok: bool) -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan — create and attach all shared state."""
-    logger.info("DocIntel starting up...")
+    logger.info("DocSense starting up...")
 
     # ── Create data directories ───────────────────────────────────────────────
     for subdir in ["documents", "sample_documents", "chroma"]:
@@ -169,13 +169,13 @@ async def lifespan(app: FastAPI):
 
     yield
 
-    logger.info("DocIntel shutting down.")
+    logger.info("DocSense shutting down.")
 
 
 # ── Create FastAPI app ────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="DocIntel — Local Document Intelligence Assistant",
+    title="DocSense — Local Document Intelligence Assistant",
     description=(
         "RAG-powered document Q&A using local Ollama LLM and ChromaDB. "
         "No cloud APIs required."

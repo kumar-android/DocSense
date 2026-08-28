@@ -1,12 +1,12 @@
-# DocIntel — Technical Architecture & System Design Document
+# DocSense — Technical Architecture & System Design Document
 
-This document provides a comprehensive technical breakdown of **DocIntel**'s internal architecture, data flow, component design decisions, and trade-offs.
+This document provides a comprehensive technical breakdown of **DocSense**'s internal architecture, data flow, component design decisions, and trade-offs.
 
 ---
 
 ## 1. System Overview
 
-**DocIntel** is an on-premise Document Intelligence and Retrieval-Augmented Generation (RAG) platform. It provides document ingestion, dense vector search, grounded natural-language question answering with validated citations, hierarchical summarization, structured JSON extraction, and cross-document comparison.
+**DocSense** is an on-premise Document Intelligence and Retrieval-Augmented Generation (RAG) platform. It provides document ingestion, dense vector search, grounded natural-language question answering with validated citations, hierarchical summarization, structured JSON extraction, and cross-document comparison.
 
 ```mermaid
 flowchart TD
@@ -42,7 +42,7 @@ flowchart TD
 - **Plain Text (`text.py`)**: Paragraph-based delimiter parsing.
 
 ### Chunking Strategy (`app/documents/chunker.py`)
-Rather than arbitrary character/token slicing, DocIntel utilizes **structure-aware paragraph chunking**:
+Rather than arbitrary character/token slicing, DocSense utilizes **structure-aware paragraph chunking**:
 1. Documents are processed along page and heading boundaries.
 2. Text within each section is split into paragraphs (double newlines).
 3. Paragraphs are accumulated into chunks up to `CHUNK_SIZE` (default 900 characters) with a configurable `CHUNK_OVERLAP` (default 150 characters).
@@ -54,7 +54,7 @@ Rather than arbitrary character/token slicing, DocIntel utilizes **structure-awa
 ## 3. Vector Storage & Semantic Search (`app/vectorstore/chroma.py`)
 
 - **ChromaDB**: Embedded persistent vector store with SQLite metadata storage and HNSW graph indexing.
-- **Distance Metric**: Cosine space ($d = 1 - \cos(\theta)$). The similarity score returned by DocIntel is normalized:
+- **Distance Metric**: Cosine space ($d = 1 - \cos(\theta)$). The similarity score returned by DocSense is normalized:
   $$s = \max(0.0, 1.0 - d)$$
 - **Deduplication**: SHA-256 digests are computed over raw file bytes upon upload. Duplicate files are rejected with HTTP 409, preventing vector duplication and skewed top-K search.
 
@@ -79,7 +79,7 @@ Rather than arbitrary character/token slicing, DocIntel utilizes **structure-awa
 
 ### Map-Reduce Summarization (`summarize.py`)
 - For documents under 4,000 characters, single-pass summarization is performed.
-- For longer documents, DocIntel partitions the chunks into bounded sections (Map phase), generates section summaries, and aggregates them into a final global summary (Reduce phase), preventing context window overflow.
+- For longer documents, DocSense partitions the chunks into bounded sections (Map phase), generates section summaries, and aggregates them into a final global summary (Reduce phase), preventing context window overflow.
 
 ### Structured Extraction (`extract.py`)
 - Given a natural-language extraction goal, the LLM generates structured JSON data.

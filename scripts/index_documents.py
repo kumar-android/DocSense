@@ -32,7 +32,7 @@ def main(docs_dir: Path) -> None:
     settings = get_settings()
     setup_logging(settings.log_level)
 
-    print(f"DocIntel — Document Indexer")
+    print(f"DocSense — Document Indexer")
     print(f"Source directory: {docs_dir}")
     print(f"Embedding model:  {settings.embedding_model}")
     print(f"LLM model:        {settings.llm_model}")
@@ -119,7 +119,7 @@ def main(docs_dir: Path) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Index documents into DocIntel")
+    parser = argparse.ArgumentParser(description="Index documents into DocSense")
     parser.add_argument(
         "--dir",
         default="data/sample_documents",

@@ -26,7 +26,7 @@ def client(tmp_dir: Path, mock_llm, mock_embedding_provider):
     from app.workflows.summarize import SummarizeWorkflow
 
     settings = Settings(
-        app_name="DocIntel-Test",
+        app_name="DocSense-Test",
         chroma_path=str(tmp_dir / "chroma"),
         documents_dir=str(tmp_dir / "documents"),
         llm_model="test-llm",

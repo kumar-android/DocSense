@@ -70,17 +70,16 @@ class SearchResult:
 
 class ChromaVectorStore:
     """
-    Persistent ChromaDB vector store for DocIntel.
+    Persistent ChromaDB vector store for DocSense.
 
-    Args:
-        persist_directory: Filesystem path for ChromaDB data.
-        collection_name:   Name of the ChromaDB collection to use.
+    Stores document chunks with embeddings and metadata.
+    Supports cosine similarity search and metadata filtering.
     """
 
     def __init__(
         self,
-        persist_directory: str | Path,
-        collection_name: str = "docintel",
+        persist_directory: Path,
+        collection_name: str = "docsense",
     ) -> None:
         self._persist_dir = str(Path(persist_directory).resolve())
         self._collection_name = collection_name

@@ -55,7 +55,7 @@ endobj
 4 0 obj
 << /Length 44 >>
 stream
-BT /F1 12 Tf 100 700 Td (Hello World from DocIntel test.) Tj ET
+BT /F1 12 Tf 100 700 Td (Hello World from DocSense test.) Tj ET
 endstream
 endobj
 5 0 obj
@@ -97,7 +97,7 @@ def sample_md_path(tmp_dir: Path) -> Path:
     """Create a sample Markdown file."""
     path = tmp_dir / "test.md"
     path.write_text(
-        "---\ntitle: Test Document\nauthor: DocIntel\n---\n\n"
+        "---\ntitle: Test Document\nauthor: DocSense\n---\n\n"
         "# Introduction\n\nThis document introduces FastAPI.\n\n"
         "## Installation\n\nInstall using pip: `pip install fastapi`\n\n"
         "## Features\n\nFastAPI is fast and easy to use.",
@@ -171,7 +171,7 @@ def mock_vector_store():
 def mock_settings(tmp_dir: Path):
     """Create minimal Settings-like object for testing."""
     settings = MagicMock()
-    settings.app_name = "DocIntel-Test"
+    settings.app_name = "DocSense-Test"
     settings.ollama_base_url = "http://localhost:11434"
     settings.llm_model = "test-model"
     settings.embedding_model = "test-embed"

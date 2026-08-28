@@ -23,7 +23,7 @@ from app.vectorstore.chroma import ChromaVectorStore
 def rag_setup(tmp_dir: Path, mock_embedding_provider):
     """Setup a full local RAG pipeline with ChromaDB and mocked LLM."""
     settings = Settings(
-        app_name="DocIntel-Test",
+        app_name="DocSense-Test",
         chroma_path=str(tmp_dir / "chroma"),
         documents_dir=str(tmp_dir / "documents"),
         llm_model="test-llm",

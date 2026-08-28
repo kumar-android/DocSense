@@ -25,9 +25,9 @@ All documents are publicly available and freely usable for educational purposes.
 
 
 ## Fallback Corpus
-If internet is unavailable, DocIntel includes a small built-in corpus:
+If internet is unavailable, DocSense includes a small built-in corpus:
 
-- **fastapi_intro.txt**: Created for DocIntel demonstration.
-- **docker_overview.txt**: Created for DocIntel demonstration.
-- **git_basics.txt**: Created for DocIntel demonstration.
-- **pydantic_intro.txt**: Created for DocIntel demonstration.
+- **fastapi_intro.txt**: Created for DocSense demonstration.
+- **docker_overview.txt**: Created for DocSense demonstration.
+- **git_basics.txt**: Created for DocSense demonstration.
+- **pydantic_intro.txt**: Created for DocSense demonstration.

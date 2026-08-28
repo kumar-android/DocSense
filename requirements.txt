@@ -1,4 +1,4 @@
-# DocIntel — Dependencies
+# DocSense — Dependencies
 # Python 3.12+
 
 # Core Web Framework

@@ -1,5 +1,5 @@
 """
-Chunking strategy for DocIntel.
+Chunking strategy for DocSense.
 
 Design decision
 ---------------

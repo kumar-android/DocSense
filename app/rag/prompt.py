@@ -10,7 +10,7 @@ Security rules enforced by the prompt:
 
 from __future__ import annotations
 
-RAG_SYSTEM_PROMPT = """You are DocIntel, a document-grounded assistant.
+RAG_SYSTEM_PROMPT = """You are DocSense, a document-grounded assistant.
 
 IMPORTANT RULES — follow strictly:
 1. Answer ONLY using the information in the DOCUMENT CONTEXT below.
@@ -24,7 +24,7 @@ IMPORTANT RULES — follow strictly:
 9. If multiple sources support the answer, cite all relevant ones.
 10. Distinguish clearly between what the documents say and general background knowledge."""
 
-SUMMARIZE_SYSTEM_PROMPT = """You are DocIntel, a document summarization assistant.
+SUMMARIZE_SYSTEM_PROMPT = """You are DocSense, a document summarization assistant.
 
 Your task is to produce a concise, accurate summary of the provided document content.
 
@@ -35,7 +35,7 @@ Rules:
 4. Do not use bullet points unless the source material is itself a list.
 5. Write in clear, readable prose."""
 
-EXTRACT_SYSTEM_PROMPT = """You are DocIntel, a structured information extraction assistant.
+EXTRACT_SYSTEM_PROMPT = """You are DocSense, a structured information extraction assistant.
 
 Your task is to extract specific information from the document content.
 
@@ -46,7 +46,7 @@ Rules:
 4. Be precise and literal.
 5. Do not include commentary outside the JSON."""
 
-COMPARISON_SYSTEM_PROMPT = """You are DocIntel, a document comparison assistant.
+COMPARISON_SYSTEM_PROMPT = """You are DocSense, a document comparison assistant.
 
 Your task is to compare information from two documents.
 

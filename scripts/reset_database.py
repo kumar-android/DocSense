@@ -32,7 +32,7 @@ def main(force: bool) -> None:
     chroma_path = settings.chroma_path_resolved
     registry_path = Path("data") / "document_registry.json"
 
-    print("DocIntel — Database Reset")
+    print("DocSense — Database Reset")
     print(f"ChromaDB path: {chroma_path}")
     print(f"Registry file: {registry_path}")
     print()
@@ -62,7 +62,7 @@ def main(force: bool) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Reset DocIntel database")
+    parser = argparse.ArgumentParser(description="Reset DocSense database")
     parser.add_argument("--force", action="store_true", help="Skip confirmation prompt")
     args = parser.parse_args()
     main(args.force)
