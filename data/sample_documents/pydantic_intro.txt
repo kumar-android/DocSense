@@ -1,0 +1,65 @@
+Pydantic — Data Validation Using Python Type Hints
+===================================================
+
+Pydantic is the most widely used data validation library for Python. Fast and extensible, Pydantic plays nicely with your linters/IDE/brain. Define how data should be in pure, canonical Python 3.8+; validate it with Pydantic.
+
+Core Features
+-------------
+
+Data Validation: Pydantic validates data at runtime using Python type annotations. If data is invalid, a ValidationError is raised with details of what went wrong.
+
+Data Serialization: Pydantic models can be easily serialized to dictionaries and JSON.
+
+Performance: Pydantic v2 is written in Rust and is significantly faster than v1.
+
+Defining Models
+---------------
+
+A Pydantic model is defined by creating a class that inherits from BaseModel:
+
+    from pydantic import BaseModel
+
+    class User(BaseModel):
+        id: int
+        name: str
+        email: str
+
+Field Validation
+----------------
+
+Pydantic provides Field() for additional validation and metadata:
+
+    from pydantic import BaseModel, Field
+
+    class Product(BaseModel):
+        name: str = Field(..., min_length=1, max_length=100)
+        price: float = Field(..., gt=0)
+        quantity: int = Field(default=0, ge=0)
+
+Settings Management
+-------------------
+
+Pydantic Settings (pydantic-settings package) allows loading configuration from environment variables and .env files. This is particularly useful for FastAPI applications where configuration needs to come from the environment.
+
+    from pydantic_settings import BaseSettings
+
+    class Settings(BaseSettings):
+        database_url: str
+        api_key: str
+
+        class Config:
+            env_file = ".env"
+
+Validators
+----------
+
+Custom validators can be defined using the @field_validator decorator:
+
+    from pydantic import BaseModel, field_validator
+
+    class UserModel(BaseModel):
+        username: str
+
+        @field_validator('username')
+        def username_must_be_lowercase(cls, v):
+            return v.lower()

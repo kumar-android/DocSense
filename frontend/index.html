@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DocIntel — Local Document Intelligence Assistant powered by RAG and Ollama. Ask questions about your documents, get grounded answers with citations.">
+  <title>DocIntel — Local Document Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="app-header" id="app-header">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="8" fill="url(#brand-gradient)"/>
+          <path d="M8 8h8l4 4v8H8V8z" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 8v4h4" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 14h6M11 17h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="brand-gradient" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">DocIntel</span>
+      <span class="brand-tag">Local AI</span>
+    </div>
+    <div class="header-status" id="header-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" id="btn-debug-toggle" title="Toggle debug panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+        Debug
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main layout ───────────────────────────────────────────────────────── -->
+  <main class="app-layout" id="app-layout">
+
+    <!-- ── Left panel: Documents ─────────────────────────────────────────── -->
+    <aside class="panel panel-docs" id="panel-docs">
+      <div class="panel-header">
+        <h2 class="panel-title">Documents</h2>
+        <span class="doc-count-badge" id="doc-count">0</span>
+      </div>
+
+      <!-- Upload zone -->
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="file-input" accept=".pdf,.txt,.md,.docx" multiple hidden>
+        <div class="upload-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p class="upload-text">Drop files here or <span class="upload-link">browse</span></p>
+        <p class="upload-hint">PDF · TXT · MD · DOCX · Max 25 MB</p>
+      </div>
+
+      <!-- Action bar -->
+      <div class="doc-actions">
+        <button class="btn btn-primary btn-sm" id="btn-index-all">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Index All
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh-docs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- Document list -->
+      <div class="doc-list" id="doc-list">
+        <div class="doc-empty" id="doc-empty">
+          <p>No documents yet.</p>
+          <p class="doc-empty-hint">Upload a file to get started.</p>
+        </div>
+      </div>
+
+      <!-- Index progress -->
+      <div class="index-progress hidden" id="index-progress">
+        <div class="progress-label" id="progress-label">Indexing...</div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Right panel: Chat ──────────────────────────────────────────────── -->
+    <section class="panel panel-chat" id="panel-chat">
+      <div class="panel-header chat-header">
+        <div class="chat-mode-tabs">
+          <button class="mode-tab active" data-mode="qa" id="tab-qa">Q&amp;A</button>
+          <button class="mode-tab" data-mode="summarize" id="tab-summarize">Summarize</button>
+          <button class="mode-tab" data-mode="extract" id="tab-extract">Extract</button>
+          <button class="mode-tab" data-mode="compare" id="tab-compare">Compare</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-clear-chat" title="Clear conversation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Clear
+        </button>
+      </div>
+
+      <!-- Chat messages -->
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="welcome-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <h3>Ask about your documents</h3>
+          <p>Upload and index documents, then ask questions in natural language.</p>
+          <div class="example-questions" id="example-questions">
+            <p class="example-label">Try asking:</p>
+            <button class="example-q" data-q="What is FastAPI used for?">What is FastAPI used for?</button>
+            <button class="example-q" data-q="What are the main features of Docker?">What are the main features of Docker?</button>
+            <button class="example-q" data-q="How does Git handle branching?">How does Git handle branching?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sources panel (inline, shown after answer) -->
+      <div class="sources-panel hidden" id="sources-panel">
+        <div class="sources-header">
+          <span class="sources-title">Sources</span>
+          <button class="btn btn-ghost btn-xs" id="btn-close-sources">✕</button>
+        </div>
+        <div class="sources-list" id="sources-list"></div>
+      </div>
+
+      <!-- Source preview modal -->
+      <div class="source-preview-overlay hidden" id="source-preview-overlay">
+        <div class="source-preview-modal" id="source-preview-modal">
+          <div class="source-preview-header">
+            <div>
+              <h4 id="preview-doc-name">Document</h4>
+              <span class="preview-meta" id="preview-meta"></span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-close-preview">✕</button>
+          </div>
+          <div class="source-preview-body" id="preview-text"></div>
+        </div>
+      </div>
+
+      <!-- Summarize mode controls -->
+      <div class="mode-controls hidden" id="controls-summarize">
+        <div class="mode-label">Select a document to summarize:</div>
+        <select class="select-control" id="select-summarize-doc">
+          <option value="">— Choose document —</option>
+        </select>
+        <button class="btn btn-primary" id="btn-summarize">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Summarize
+        </button>
+      </div>
+
+      <!-- Extract mode controls -->
+      <div class="mode-controls hidden" id="controls-extract">
+        <div class="mode-label">Select a document and describe what to extract:</div>
+        <select class="select-control" id="select-extract-doc">
+          <option value="">— Choose document —</option>
+        </select>
+        <button class="btn btn-primary" id="btn-extract">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Extract
+        </button>
+      </div>
+
+      <!-- Compare mode controls -->
+      <div class="mode-controls hidden" id="controls-compare">
+        <div class="mode-label">Select two documents to compare:</div>
+        <div class="compare-selects">
+          <select class="select-control" id="select-compare-doc-a">
+            <option value="">— Document A —</option>
+          </select>
+          <select class="select-control" id="select-compare-doc-b">
+            <option value="">— Document B —</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="btn-compare">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Compare
+        </button>
+      </div>
+
+      <!-- Chat input bar -->
+      <div class="chat-input-bar" id="chat-input-bar">
+        <div class="input-wrapper">
+          <textarea
+            id="chat-input"
+            class="chat-textarea"
+            placeholder="Ask a question about your documents..."
+            rows="1"
+            maxlength="4000"
+          ></textarea>
+          <button class="send-btn" id="btn-send" disabled title="Send message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint" id="input-hint">Ctrl+Enter to send</span>
+          <label class="debug-toggle-label">
+            <input type="checkbox" id="chk-debug-mode"> Show retrieval debug
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Debug panel (collapsible) ─────────────────────────────────────── -->
+    <aside class="panel panel-debug hidden" id="panel-debug">
+      <div class="panel-header">
+        <h2 class="panel-title">Retrieval Debug</h2>
+        <button class="btn btn-ghost btn-xs" id="btn-close-debug">✕</button>
+      </div>
+      <div class="debug-content" id="debug-content">
+        <p class="debug-empty">Ask a question to see retrieval details.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ── Toast notifications ────────────────────────────────────────────────── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

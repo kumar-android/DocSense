@@ -1,0 +1,55 @@
+Git Version Control System
+==========================
+
+Git is a distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
+
+Basic Concepts
+--------------
+
+Repository (repo): A directory containing your project files and the entire revision history.
+
+Commit: A snapshot of changes. Each commit has a unique SHA-1 identifier.
+
+Branch: A lightweight movable pointer to a commit. The default branch is usually called 'main' or 'master'.
+
+Remote: A version of your repository hosted on the internet or network.
+
+Branching
+---------
+
+Git branching is one of its most powerful features. Branches allow you to diverge from the main line of development and continue to work without affecting that main line.
+
+Creating a branch:
+    git branch feature/new-feature
+    git checkout feature/new-feature
+    # or combined:
+    git checkout -b feature/new-feature
+
+Merging
+-------
+
+After finishing work on a branch, you merge it back into the main branch:
+    git checkout main
+    git merge feature/new-feature
+
+Configuration
+-------------
+
+Git configuration is stored at three levels:
+1. System level: /etc/gitconfig - applies to all users
+2. Global level: ~/.gitconfig - applies to current user
+3. Local level: .git/config - applies to the repository
+
+Configure user identity:
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+
+Authentication
+--------------
+
+Git supports multiple authentication methods:
+- SSH keys (recommended for remote repositories)
+- Personal access tokens (for HTTPS)
+- Credential helpers for storing credentials securely
+
+Unlike Docker which uses token-based authentication for registry access, Git uses SSH keys or HTTPS tokens for repository authentication. Both systems support two-factor authentication.

@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  docintel:
+    build: .
+    container_name: docintel-app
+    ports:
+      - "8000:8000"
+    environment:
+      # Connect to Ollama running on the host machine
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - LLM_MODEL=qwen3:8b-q4_K_M
+      - EMBEDDING_MODEL=nomic-embed-text
+      - CHROMA_PATH=/app/data/chroma
+      - DOCUMENTS_DIR=/app/data/documents
+    volumes:
+      # Persist indexed documents and vector store data
+      - docintel-data:/app/data
+    extra_hosts:
+      # Enables host.docker.internal on Linux
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  docintel-data:
+    driver: local

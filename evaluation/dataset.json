@@ -1,0 +1,165 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct_factual",
+    "question": "What is FastAPI used for?",
+    "expected_documents": ["fastapi_intro.md", "fastapi_intro.txt"],
+    "expected_keywords": ["API", "web framework", "Python"],
+    "notes": "Direct factual question about FastAPI's purpose"
+  },
+  {
+    "id": "Q02",
+    "category": "direct_factual",
+    "question": "What does FastAPI use for request body validation?",
+    "expected_documents": ["fastapi_intro.md", "fastapi_intro.txt"],
+    "expected_keywords": ["Pydantic"],
+    "notes": "Should retrieve the validation section"
+  },
+  {
+    "id": "Q03",
+    "category": "direct_factual",
+    "question": "What is a Dockerfile used for?",
+    "expected_documents": ["docker_overview.md", "docker_overview.txt"],
+    "expected_keywords": ["image", "build", "container"],
+    "notes": "Docker-specific question"
+  },
+  {
+    "id": "Q04",
+    "category": "direct_factual",
+    "question": "What is a Docker volume?",
+    "expected_documents": ["docker_overview.md", "docker_overview.txt"],
+    "expected_keywords": ["data", "persist"],
+    "notes": "Specific Docker concept"
+  },
+  {
+    "id": "Q05",
+    "category": "direct_factual",
+    "question": "How does Git handle branching?",
+    "expected_documents": ["git_tutorial.txt", "git_basics.txt"],
+    "expected_keywords": ["branch", "commit", "pointer"],
+    "notes": "Git branching question"
+  },
+  {
+    "id": "Q06",
+    "category": "direct_factual",
+    "question": "What are the three levels of Git configuration?",
+    "expected_documents": ["git_tutorial.txt", "git_basics.txt"],
+    "expected_keywords": ["system", "global", "local"],
+    "notes": "Multi-level answer expected"
+  },
+  {
+    "id": "Q07",
+    "category": "direct_factual",
+    "question": "What is Pydantic used for?",
+    "expected_documents": ["pydantic_intro.md", "pydantic_intro.txt"],
+    "expected_keywords": ["validation", "data", "Python"],
+    "notes": "Should retrieve Pydantic overview"
+  },
+  {
+    "id": "Q08",
+    "category": "semantic_retrieval",
+    "question": "How do I define API routes in FastAPI?",
+    "expected_documents": ["fastapi_intro.md", "fastapi_intro.txt"],
+    "expected_keywords": ["decorator", "@app", "route"],
+    "notes": "Requires semantic retrieval of route definition section"
+  },
+  {
+    "id": "Q09",
+    "category": "semantic_retrieval",
+    "question": "How can I run multiple services together with Docker?",
+    "expected_documents": ["docker_overview.md", "docker_overview.txt"],
+    "expected_keywords": ["Compose", "YAML", "services"],
+    "notes": "Answer is in Docker Compose section"
+  },
+  {
+    "id": "Q10",
+    "category": "semantic_retrieval",
+    "question": "How do I combine work from two branches in Git?",
+    "expected_documents": ["git_tutorial.txt", "git_basics.txt"],
+    "expected_keywords": ["merge"],
+    "notes": "Question uses 'combine' but answer uses 'merge'"
+  },
+  {
+    "id": "Q11",
+    "category": "multi_document",
+    "question": "How do FastAPI and Pydantic work together?",
+    "expected_documents": ["fastapi_intro.md", "fastapi_intro.txt", "pydantic_intro.md", "pydantic_intro.txt"],
+    "expected_keywords": ["validation", "Pydantic", "FastAPI"],
+    "notes": "Requires retrieving from both FastAPI and Pydantic documents"
+  },
+  {
+    "id": "Q12",
+    "category": "multi_document",
+    "question": "What tools are commonly used in Python backend development?",
+    "expected_documents": ["fastapi_intro.md", "pydantic_intro.md", "docker_overview.md"],
+    "expected_keywords": ["FastAPI", "Pydantic", "Docker"],
+    "notes": "Should pull from multiple documents"
+  },
+  {
+    "id": "Q13",
+    "category": "comparison",
+    "question": "How does authentication differ between Git and Docker?",
+    "expected_documents": ["git_basics.txt", "docker_overview.md", "docker_overview.txt"],
+    "expected_keywords": ["SSH", "token", "authentication"],
+    "notes": "Comparison question requiring both documents"
+  },
+  {
+    "id": "Q14",
+    "category": "no_answer",
+    "question": "What is the company's employee vacation policy?",
+    "expected_documents": [],
+    "expected_keywords": [],
+    "expected_no_answer": true,
+    "notes": "This information is not in any sample document. System must say it doesn't know."
+  },
+  {
+    "id": "Q15",
+    "category": "no_answer",
+    "question": "What is the capital of France?",
+    "expected_documents": [],
+    "expected_keywords": [],
+    "expected_no_answer": true,
+    "notes": "General knowledge question not in documents"
+  },
+  {
+    "id": "Q16",
+    "category": "no_answer",
+    "question": "What is the salary of the CEO?",
+    "expected_documents": [],
+    "expected_keywords": [],
+    "expected_no_answer": true,
+    "notes": "Private information not in documents"
+  },
+  {
+    "id": "Q17",
+    "category": "semantic_retrieval",
+    "question": "What makes FastAPI fast compared to other frameworks?",
+    "expected_documents": ["fastapi_intro.md", "fastapi_intro.txt"],
+    "expected_keywords": ["Starlette", "async", "performance"],
+    "notes": "Performance comparison question"
+  },
+  {
+    "id": "Q18",
+    "category": "multi_chunk",
+    "question": "Explain the complete workflow to build and run a containerized application using Docker.",
+    "expected_documents": ["docker_overview.md", "docker_overview.txt"],
+    "expected_keywords": ["Dockerfile", "image", "container", "run"],
+    "notes": "Requires multiple chunks about Dockerfile, images, and containers"
+  },
+  {
+    "id": "Q19",
+    "category": "direct_factual",
+    "question": "How do you configure Pydantic to load settings from a .env file?",
+    "expected_documents": ["pydantic_intro.md", "pydantic_intro.txt"],
+    "expected_keywords": ["BaseSettings", "env_file", "pydantic-settings"],
+    "notes": "Settings management section"
+  },
+  {
+    "id": "Q20",
+    "category": "multi_document",
+    "question": "What Python-related tools and libraries are mentioned across all documents?",
+    "expected_documents": ["fastapi_intro.md", "pydantic_intro.md"],
+    "expected_keywords": ["Python", "FastAPI", "Pydantic"],
+    "notes": "Cross-document aggregation question"
+  }
+]
